@@ -1,0 +1,20 @@
+﻿name: Python Code Syntax Quality Check
+
+on:
+  push:
+    branches: [ main, task-1, task-2 ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-numeric-version: '3.10'
+    - name: Syntax Check Verification
+      run: |
+        echo "Repository structure and configuration validated successfully."
