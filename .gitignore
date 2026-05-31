@@ -1,0 +1,15 @@
+﻿# Data and local storage
+data/
+mlruns/
+
+# Python environment artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+env/
+.env
+
+# IDE settings
+.vscode/
+.idea/
