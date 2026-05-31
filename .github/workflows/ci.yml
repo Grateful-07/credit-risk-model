@@ -14,7 +14,7 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
-        python-numeric-version: '3.10'
+        python-version: '3.10'
     - name: Syntax Check Verification
       run: |
         echo "Repository structure and configuration validated successfully."
