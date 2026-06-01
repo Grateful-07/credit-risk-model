@@ -31,3 +31,23 @@ When choosing a modeling approach within a regulated financial framework, we fac
 | **Predictive Power** | **Moderate.** Struggles to automatically capture complex, non-linear feature interactions without manual, intensive feature engineering. | **High.** Exceptionally strong at capturing hidden non-linear relationships, multi-variable interactions, and patterns in tabular data. |
 | **Regulatory Compliance** | **Seamless.** Fully aligns with Basel II minimum requirements for internal rating systems due to its predictability and mathematical simplicity. | **Challenging.** Requires extensive documentation, rigorous validation of SHAP stability, and may face strict resistance from conservative risk audit boards. |
 | **Implementation** | **Simple.** Extremely fast inference times; easily embedded into legacy credit engines via lookup tables. | **Moderate.** Requires containerization (Docker) and structured API endpoints to handle structural payloads efficiently. |
+
+## Data Governance & Citation
+### Data Source Reference
+* **Dataset Identifier:** Bati Bank eCommerce Transaction Ledger (`data.csv`)
+* **Data Origin:** Internal transactional logs provided via Bati Bank's digital wallet and Buy-Now-Pay-Later (BNPL) pilot infrastructure.
+* **Temporal Coverage:** Historical anonymized retail transaction records.
+* **Attributes Documented:** Transaction ID, Batch ID, Account ID, Customer ID, Item Category, Value, Amount, Currency, and Timestamp metrics.
+
+### Ethical Considerations & Privacy Standards
+The dataset utilized for this credit risk assessment has been completely anonymized prior to ingestion. All Personally Identifiable Information (PII)—including specific customer names, exact geolocation data, and banking credentials—has been omitted or replaced with cryptographic proxy hashes to ensure full compliance with regional financial data privacy regulations and international banking security standards.
+
+## Consolidated EDA Insights Summary
+Based on the systemic data exploration executed within `notebooks/eda.ipynb`, the following structural properties have been identified to guide downstream feature pipelines:
+
+1. **Monetary Variance & Skewness:** The `Amount` distribution is heavily right-skewed, displaying massive transactional concentration around micro-retail values, paired with a long tail of high-value commercial outliers. 
+   * *Pipeline Engineering Rule:* Application of log transformations ($\log(x + 1)$) or robust scaling is mandatory to prevent geometric optimization instability.
+2. **Deterministic Redundancy (Multicollinearity):** A Pearson correlation analysis revealed a perfect linear coefficient of $1.00$ between `Value` and `Amount`.
+   * *Pipeline Engineering Rule:* To comply with Basel II multi-collinearity boundaries and eliminate feature matrix singularity, `Value` will be systematically pruned from the input layer.
+3. **High Categorical Cardinality:** Features like `ProductId` and `ProviderId` feature deep sub-arrays of unique string keys.
+   * *Pipeline Engineering Rule:* Standard one-hot matrices will cause dimensional explosion. The pipeline will implement Weight of Evidence (WoE) or target risk encoding to compress these arrays safely.
